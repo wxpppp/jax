@@ -203,6 +203,14 @@ selects.config_setting_group(
 )
 
 selects.config_setting_group(
+    name = "linux_loongarch64",
+    match_all = [
+        "@platforms//cpu:loongarch64",
+        "@platforms//os:linux",
+    ],
+)
+
+selects.config_setting_group(
     name = "linux_aarch64",
     match_all = [
         ":arm64",

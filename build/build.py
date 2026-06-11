@@ -481,6 +481,7 @@ async def main():
       "darwin_x86_64": "x86_64",
       "ppc": "ppc64le",
       "aarch64": "aarch64",
+      "loongarch64": "loongarch64",
   }
   target_cpu = (
       wheel_cpus[args.target_cpu] if args.target_cpu is not None else arch

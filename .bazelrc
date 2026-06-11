@@ -19,6 +19,13 @@ build --enable_platform_specific_config
 
 common --experimental_cc_shared_library
 
+common --override_repository=xla=/usr/local/src/jax-loongarch-overrides/xla
+common --override_repository=XNNPACK=/usr/local/src/jax-loongarch-overrides/XNNPACK
+common --override_repository=cpuinfo=/usr/local/src/jax-loongarch-overrides/cpuinfo
+common --override_repository=onednn=/usr/local/src/jax-loongarch-overrides/oneDNN
+common --override_repository=rules_python=/usr/local/src/jax-loongarch-overrides/rules_python
+
+
 # Do not use C-Ares when building gRPC.
 build --define=grpc_no_ares=true
 
@@ -261,7 +268,15 @@ build:ci_linux_aarch64 --crosstool_top="@ml2014_clang_aarch64_config_aarch64//cr
 build:ci_linux_aarch64_cuda --config=ci_linux_aarch64_base
 build:ci_linux_aarch64_cuda --config=cuda --config=build_cuda_with_nvcc
 build:ci_linux_aarch64_cuda --action_env=CLANG_CUDA_COMPILER_PATH="/usr/lib/llvm-18/bin/clang"
+# Linux LoongArch64 CI configs
+build:ci_linux_loongarch64_base --config=clang --verbose_failures=true
+build:ci_linux_loongarch64_base --color=yes
+build:ci_linux_loongarch64_base --test_env=OMP_NUM_THREADS=8
+build:ci_linux_loongarch64_base --copt=-DEIGEN_DONT_VECTORIZE
+build:ci_linux_loongarch64_base --copt=-mcmodel=medium
+build:ci_linux_loongarch64_base --linkopt=-mcmodel=medium
 
+build:ci_linux_loongarch64 --config=ci_linux_loongarch64_base
 # Mac Arm64 CI configs
 build:ci_darwin_arm64 --macos_minimum_os=11.0
 build:ci_darwin_arm64 --config=macos_cache_push

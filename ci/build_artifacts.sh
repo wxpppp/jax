@@ -79,11 +79,11 @@ if [[ "${allowed_artifacts[@]}" =~ "${artifact}" ]]; then
 
     # Set remote cache flags. Pushes to the cache bucket is limited to JAX's
     # CI system.
-    if [[ "$JAXCI_WRITE_TO_BAZEL_REMOTE_CACHE" == 1 ]]; then
-      bazel_remote_cache="--bazel_options=--config=public_cache_push"
-    else
-      bazel_remote_cache="--bazel_options=--config=public_cache"
-    fi
+    #if [[ "$JAXCI_WRITE_TO_BAZEL_REMOTE_CACHE" == 1 ]]; then
+    #  bazel_remote_cache="--bazel_options=--config=public_cache_push"
+    #else
+    #  bazel_remote_cache="--bazel_options=--config=public_cache"
+    #fi
   fi
 
   # Use the "_cuda" configs when building the CUDA artifacts.
@@ -96,6 +96,7 @@ if [[ "${allowed_artifacts[@]}" =~ "${artifact}" ]]; then
     --bazel_options=--config="$bazelrc_config" $bazel_remote_cache \
     --python_version=$JAXCI_HERMETIC_PYTHON_VERSION \
     --verbose --detailed_timestamped_log --use_new_wheel_build_rule \
+    --disable_mkl_dnn \
     --output_path="$JAXCI_OUTPUT_DIR" \
     $artifact_tag_flags
 
